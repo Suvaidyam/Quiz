@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,7 +28,7 @@
         .quiz-card {
             background: white;
             border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
             overflow: hidden;
             margin-bottom: 20px;
         }
@@ -366,8 +365,7 @@
         }
 
         /* Allow text selection only for input fields */
-        input,
-        textarea {
+        input, textarea {
             -webkit-user-select: text;
             -moz-user-select: text;
             -ms-user-select: text;
@@ -384,13 +382,12 @@
         }
     </style>
 </head>
-
 <body>
     <div class="container">
         <div class="quiz-card">
             <div class="quiz-header">
-                <h1 class="quiz-title">50 Question Quiz System (HTML & CSS)</h1>
-                <p class="quiz-subtitle">Complete knowledge assessment with 40% passing score</p>
+                <h1 class="quiz-title">50 Question Quiz System</h1>
+                <p class="quiz-subtitle">Complete knowledge assessment with 35% passing score</p>
             </div>
 
             <!-- User Registration Section -->
@@ -418,10 +415,8 @@
                 </div>
 
                 <!-- User Selection Modal -->
-                <div id="userSelectionModal"
-                    style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000;">
-                    <div
-                        style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border-radius: 15px; min-width: 400px;">
+                <div id="userSelectionModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000;">
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border-radius: 15px; min-width: 400px;">
                         <h3 style="margin-bottom: 20px; text-align: center;">Select User for Quiz Session</h3>
                         <div id="userSelectionList"></div>
                         <div style="text-align: center; margin-top: 20px;">
@@ -436,12 +431,11 @@
                 <div class="question-header">
                     <div>
                         <div class="question-number" id="questionNumber">Question 1 of 50</div>
-                        <div style="background: rgba(102, 126, 234, 0.1); padding: 8px 15px; border-radius: 15px; margin-top: 10px; font-weight: bold; color: #667eea;"
-                            id="currentUserDisplay">
+                        <div style="background: rgba(102, 126, 234, 0.1); padding: 8px 15px; border-radius: 15px; margin-top: 10px; font-weight: bold; color: #667eea;" id="currentUserDisplay">
                             Current User: Not Selected
                         </div>
                     </div>
-                    <div class="timer" id="timer">Time: 40:00</div>
+                    <div class="timer" id="timer">Time: 30:00</div>
                 </div>
 
                 <div class="progress-container">
@@ -498,8 +492,7 @@
                 </div>
 
                 <button class="btn btn-primary" onclick="restartQuiz()">Take Quiz Again</button>
-                <button class="btn btn-download" onclick="downloadQuizPDF()" id="downloadPDFBtn">📄 Download PDF
-                    Report</button>
+                <button class="btn btn-download" onclick="downloadQuizPDF()" id="downloadPDFBtn">📄 Download PDF Report</button>
                 <button class="btn btn-secondary" onclick="viewAllResults()">View All Results</button>
             </div>
         </div>
@@ -519,390 +512,312 @@
         let userAnswers = [];
         let quizStartTime = null;
         let timerInterval = null;
-        let timeRemaining = 2400; // 40 minutes in seconds
-        const PASSING_SCORE = 40;
+        let timeRemaining = 1800; // 30 minutes in seconds
+        const PASSING_SCORE = 35;
         const questions = [
-            {
-                q_en: "What does the CSS property 'box-sizing: border-box' do?",
-                q_hi: "CSS प्रॉपर्टी 'box-sizing: border-box' क्या करती है?",
-                options: [
-                    "Includes padding and border in the element's total width and height",
-                    "Excludes padding and border from the element's width and height",
-                    "Only includes border in the total width",
-                    "Only includes padding in the total width"
-                ],
-                correct: 0
-            },
-            {
-                q_en: "Which HTML5 semantic element is used to define a section of navigation links?",
-                q_hi: "नेविगेशन लिंक्स के सेक्शन को परिभाषित करने के लिए कौन सा HTML5 सेमांटिक एलिमेंट उपयोग किया जाता है?",
-                options: ["<navigation>", "<nav>", "<navbar>", "<menu>"],
-                correct: 1
-            },
-            {
-                q_en: "What is the default value of the CSS position property?",
-                q_hi: "CSS position प्रॉपर्टी का डिफ़ॉल्ट मान क्या है?",
-                options: ["relative", "absolute", "static", "fixed"],
-                correct: 2
-            },
-            {
-                q_en: "Which CSS property is used to create a flexible layout in CSS?",
-                q_hi: "CSS में फ्लेक्सिबल लेआउट बनाने के लिए कौन सी CSS प्रॉपर्टी उपयोग की जाती है?",
-                options: ["display: block", "display: inline", "display: flex", "display: table"],
-                correct: 2
-            },
-            {
-                q_en: "What is the purpose of the HTML 'defer' attribute in a script tag?",
-                q_hi: "स्क्रिप्ट टैग में HTML 'defer' एट्रिब्यूट का उद्देश्य क्या है?",
-                options: [
-                    "It loads the script asynchronously",
-                    "It delays script execution until HTML parsing is complete",
-                    "It prevents the script from loading",
-                    "It loads the script immediately"
-                ],
-                correct: 1
-            },
-            {
-                q_en: "Which CSS pseudo-class selects elements that are the first child of their parent?",
-                q_hi: "कौन सा CSS pseudo-class उन एलिमेंट्स को सेलेक्ट करता है जो अपने पेरेंट के पहले चाइल्ड हैं?",
-                options: [":first", ":first-child", ":first-of-type", ":nth-child(1)"],
-                correct: 1
-            },
-            {
-                q_en: "What does the 'z-index' property control in CSS?",
-                q_hi: "CSS में 'z-index' प्रॉपर्टी क्या नियंत्रित करती है?",
-                options: [
-                    "The horizontal position of an element",
-                    "The vertical position of an element",
-                    "The stacking order of positioned elements",
-                    "The zoom level of an element"
-                ],
-                correct: 2
-            },
-            {
-                q_en: "Which HTML attribute specifies an alternate text for an image?",
-                q_hi: "कौन सा HTML एट्रिब्यूट इमेज के लिए वैकल्पिक टेक्स्ट निर्दिष्ट करता है?",
-                options: ["title", "alt", "src", "longdesc"],
-                correct: 1
-            },
-            {
-                q_en: "What is the CSS specificity value of an ID selector?",
-                q_hi: "ID selector की CSS specificity value क्या है?",
-                options: ["1", "10", "100", "1000"],
-                correct: 2
-            },
-            {
-                q_en: "Which CSS property is used to create rounded corners?",
-                q_hi: "गोल कोने बनाने के लिए कौन सी CSS प्रॉपर्टी उपयोग की जाती है?",
-                options: ["corner-radius", "border-radius", "border-curve", "corner-style"],
-                correct: 1
-            },
-            {
-                q_en: "What is the purpose of the HTML 'data-*' attribute?",
-                q_hi: "HTML 'data-*' एट्रिब्यूट का उद्देश्य क्या है?",
-                options: [
-                    "To store database information",
-                    "To store custom data private to the page or application",
-                    "To link to external data sources",
-                    "To validate form data"
-                ],
-                correct: 1
-            },
-            {
-                q_en: "Which CSS unit is relative to the font-size of the root element?",
-                q_hi: "कौन सी CSS यूनिट रूट एलिमेंट के font-size के सापेक्ष होती है?",
-                options: ["em", "px", "rem", "vh"],
-                correct: 2
-            },
-            {
-                q_en: "What does the 'viewport' meta tag do in HTML?",
-                q_hi: "HTML में 'viewport' meta tag क्या करता है?",
-                options: [
-                    "Controls the page's zoom level only",
-                    "Sets the visible area of the web page",
-                    "Controls the page's dimensions and scaling on mobile devices",
-                    "Sets the page's background color"
-                ],
-                correct: 2
-            },
-            {
-                q_en: "Which CSS property is used to control the space between grid items?",
-                q_hi: "ग्रिड आइटम्स के बीच की जगह को नियंत्रित करने के लिए कौन सी CSS प्रॉपर्टी उपयोग की जाती है?",
-                options: ["grid-spacing", "gap", "margin", "padding"],
-                correct: 1
-            },
-            {
-                q_en: "What is the correct HTML for creating a dropdown list?",
-                q_hi: "ड्रॉपडाउन लिस्ट बनाने के लिए सही HTML क्या है?",
-                options: ["<dropdown>", "<select>", "<list>", "<input type='dropdown'>"],
-                correct: 1
-            },
-            {
-                q_en: "Which CSS property controls the transparency of an element?",
-                q_hi: "कौन सी CSS प्रॉपर्टी किसी एलिमेंट की पारदर्शिता को नियंत्रित करती है?",
-                options: ["visibility", "opacity", "transparency", "alpha"],
-                correct: 1
-            },
-            {
-                q_en: "What is the purpose of the HTML5 'canvas' element?",
-                q_hi: "HTML5 'canvas' एलिमेंट का उद्देश्य क्या है?",
-                options: [
-                    "To create a container for images",
-                    "To draw graphics via JavaScript",
-                    "To create animations",
-                    "To embed videos"
-                ],
-                correct: 1
-            },
-            {
-                q_en: "Which CSS property is used to change the text color?",
-                q_hi: "टेक्स्ट का रंग बदलने के लिए कौन सी CSS प्रॉपर्टी उपयोग की जाती है?",
-                options: ["text-color", "font-color", "color", "foreground-color"],
-                correct: 2
-            },
-            {
-                q_en: "What does the 'async' attribute do in a script tag?",
-                q_hi: "स्क्रिप्ट टैग में 'async' एट्रिब्यूट क्या करता है?",
-                options: [
-                    "Blocks HTML parsing until script loads",
-                    "Loads script asynchronously without blocking HTML parsing",
-                    "Delays script execution",
-                    "Prevents script from loading"
-                ],
-                correct: 1
-            },
-            {
-                q_en: "Which CSS selector selects all <p> elements inside a <div>?",
-                q_hi: "कौन सा CSS selector <div> के अंदर सभी <p> एलिमेंट्स को सेलेक्ट करता है?",
-                options: ["div + p", "div > p", "div p", "div ~ p"],
-                correct: 2
-            },
-            {
-                q_en: "What is the default display value of a <span> element?",
-                q_hi: "<span> एलिमेंट का डिफ़ॉल्ट display value क्या है?",
-                options: ["block", "inline", "inline-block", "flex"],
-                correct: 1
-            },
-            {
-                q_en: "Which HTML5 element is used to define a section in a document?",
-                q_hi: "डॉक्यूमेंट में सेक्शन को परिभाषित करने के लिए कौन सा HTML5 एलिमेंट उपयोग किया जाता है?",
-                options: ["<div>", "<section>", "<article>", "<part>"],
-                correct: 1
-            },
-            {
-                q_en: "What does 'flexbox' stand for in CSS?",
-                q_hi: "CSS में 'flexbox' का क्या अर्थ है?",
-                options: [
-                    "Flexible Grid System",
-                    "Flexible Box Layout",
-                    "Fixed Box Layout",
-                    "Flexible Border Box"
-                ],
-                correct: 1
-            },
-            {
-                q_en: "Which CSS property is used to make text bold?",
-                q_hi: "टेक्स्ट को बोल्ड बनाने के लिए कौन सी CSS प्रॉपर्टी उपयोग की जाती है?",
-                options: ["font-style", "text-weight", "font-weight", "text-style"],
-                correct: 2
-            },
-            {
-                q_en: "What is the correct HTML for inserting a line break?",
-                q_hi: "लाइन ब्रेक डालने के लिए सही HTML क्या है?",
-                options: ["<break>", "<lb>", "<br>", "<newline>"],
-                correct: 2
-            },
-            {
-                q_en: "Which CSS property is used to create a shadow effect for boxes?",
-                q_hi: "बॉक्स के लिए शैडो इफ़ेक्ट बनाने के लिए कौन सी CSS प्रॉपर्टी उपयोग की जाती है?",
-                options: ["shadow", "box-shadow", "element-shadow", "border-shadow"],
-                correct: 1
-            },
-            {
-                q_en: "What is the purpose of the HTML 'action' attribute in a form?",
-                q_hi: "फॉर्म में HTML 'action' एट्रिब्यूट का उद्देश्य क्या है?",
-                options: [
-                    "Specifies where to send form data when submitted",
-                    "Defines the form's method",
-                    "Validates the form",
-                    "Styles the form"
-                ],
-                correct: 0
-            },
-            {
-                q_en: "Which CSS property controls the order of flex items?",
-                q_hi: "फ्लेक्स आइटम्स के क्रम को कौन सी CSS प्रॉपर्टी नियंत्रित करती है?",
-                options: ["flex-order", "order", "flex-sequence", "position"],
-                correct: 1
-            },
-            {
-                q_en: "What does the HTML 'required' attribute do in input fields?",
-                q_hi: "इनपुट फील्ड्स में HTML 'required' एट्रिब्यूट क्या करता है?",
-                options: [
-                    "Makes the field read-only",
-                    "Makes the field optional",
-                    "Makes the field mandatory before form submission",
-                    "Validates the field format"
-                ],
-                correct: 2
-            },
-            {
-                q_en: "Which CSS pseudo-element is used to insert content before an element?",
-                q_hi: "किसी एलिमेंट से पहले कंटेंट डालने के लिए कौन सा CSS pseudo-element उपयोग किया जाता है?",
-                options: [":before", "::before", ":insert", "::insert-before"],
-                correct: 1
-            },
-            {
-                q_en: "What is the correct way to include an external CSS file in HTML?",
-                q_hi: "HTML में बाहरी CSS फ़ाइल को शामिल करने का सही तरीका क्या है?",
-                options: [
-                    "<style src='style.css'>",
-                    "<css>style.css</css>",
-                    "<link rel='stylesheet' href='style.css'>",
-                    "<stylesheet>style.css</stylesheet>"
-                ],
-                correct: 2
-            },
-            {
-                q_en: "Which CSS property is used to align flex items along the main axis?",
-                q_hi: "मेन एक्सिस के साथ फ्लेक्स आइटम्स को अलाइन करने के लिए कौन सी CSS प्रॉपर्टी उपयोग की जाती है?",
-                options: ["align-items", "justify-content", "align-content", "flex-align"],
-                correct: 1
-            },
-            {
-                q_en: "What is the purpose of the HTML5 'article' element?",
-                q_hi: "HTML5 'article' एलिमेंट का उद्देश्य क्या है?",
-                options: [
-                    "To define a sidebar",
-                    "To define independent, self-contained content",
-                    "To define a navigation section",
-                    "To define a footer"
-                ],
-                correct: 1
-            },
-            {
-                q_en: "Which CSS property controls the size of text?",
-                q_hi: "टेक्स्ट के आकार को कौन सी CSS प्रॉपर्टी नियंत्रित करती है?",
-                options: ["text-size", "font-size", "text-style", "font-style"],
-                correct: 1
-            },
-            {
-                q_en: "What is the correct HTML for creating a hyperlink?",
-                q_hi: "हाइपरलिंक बनाने के लिए सही HTML क्या है?",
-                options: [
-                    "<link>URL</link>",
-                    "<a href='URL'>Link</a>",
-                    "<hyperlink>URL</hyperlink>",
-                    "<url>Link</url>"
-                ],
-                correct: 1
-            },
-            {
-                q_en: "Which CSS property is used to change the background color?",
-                q_hi: "बैकग्राउंड रंग बदलने के लिए कौन सी CSS प्रॉपर्टी उपयोग की जाती है?",
-                options: ["bg-color", "background-color", "color", "bgcolor"],
-                correct: 1
-            },
-            {
-                q_en: "What does the 'transform: rotate()' CSS property do?",
-                q_hi: "'transform: rotate()' CSS प्रॉपर्टी क्या करती है?",
-                options: [
-                    "Changes the size of an element",
-                    "Moves an element",
-                    "Rotates an element",
-                    "Flips an element"
-                ],
-                correct: 2
-            },
-            {
-                q_en: "Which HTML attribute specifies the character encoding for the HTML document?",
-                q_hi: "कौन सा HTML एट्रिब्यूट HTML डॉक्यूमेंट के लिए character encoding निर्दिष्ट करता है?",
-                options: ["encoding", "charset", "char", "encode"],
-                correct: 1
-            },
-            {
-                q_en: "What is the CSS property used to control the spacing between lines of text?",
-                q_hi: "टेक्स्ट की लाइनों के बीच स्पेसिंग को नियंत्रित करने के लिए कौन सी CSS प्रॉपर्टी उपयोग की जाती है?",
-                options: ["line-spacing", "line-height", "text-spacing", "text-height"],
-                correct: 1
-            },
-            {
-                q_en: "Which HTML5 input type is used for email validation?",
-                q_hi: "ईमेल वैलिडेशन के लिए कौन सा HTML5 input type उपयोग किया जाता है?",
-                options: ["text", "email", "mail", "e-mail"],
-                correct: 1
-            },
-            {
-                q_en: "What does the CSS 'float' property do?",
-                q_hi: "CSS 'float' प्रॉपर्टी क्या करती है?",
-                options: [
-                    "Positions an element at the top of the page",
-                    "Allows elements to float left or right",
-                    "Makes an element transparent",
-                    "Creates animation effects"
-                ],
-                correct: 1
-            },
-            {
-                q_en: "Which HTML tag is used to define a table row?",
-                q_hi: "टेबल रो को परिभाषित करने के लिए कौन सा HTML tag उपयोग किया जाता है?",
-                options: ["<row>", "<tr>", "<td>", "<table-row>"],
-                correct: 1
-            },
-            {
-                q_en: "What is the CSS property used to create a transition effect?",
-                q_hi: "ट्रांजिशन इफ़ेक्ट बनाने के लिए कौन सी CSS प्रॉपर्टी उपयोग की जाती है?",
-                options: ["animation", "transition", "transform", "effect"],
-                correct: 1
-            },
-            {
-                q_en: "Which HTML element is used to define emphasized text?",
-                q_hi: "emphasized टेक्स्ट को परिभाषित करने के लिए कौन सा HTML एलिमेंट उपयोग किया जाता है?",
-                options: ["<italic>", "<i>", "<em>", "<emphasis>"],
-                correct: 2
-            },
-            {
-                q_en: "What does the 'overflow: hidden' CSS property do?",
-                q_hi: "'overflow: hidden' CSS प्रॉपर्टी क्या करती है?",
-                options: [
-                    "Makes content invisible",
-                    "Hides content that overflows the element's box",
-                    "Creates a scrollbar",
-                    "Removes the element"
-                ],
-                correct: 1
-            },
-            {
-                q_en: "Which CSS property is used to align flex items along the cross axis?",
-                q_hi: "क्रॉस एक्सिस के साथ फ्लेक्स आइटम्स को अलाइन करने के लिए कौन सी CSS प्रॉपर्टी उपयोग की जाती है?",
-                options: ["justify-content", "align-items", "flex-align", "cross-align"],
-                correct: 1
-            },
-            {
-                q_en: "What is the correct HTML for inserting a comment?",
-                q_hi: "कमेंट डालने के लिए सही HTML क्या है?",
-                options: ["// Comment", "/* Comment */", "<!-- Comment -->", "# Comment"],
-                correct: 2
-            },
-            {
-                q_en: "Which CSS property controls the wrapping of flex items?",
-                q_hi: "फ्लेक्स आइटम्स की wrapping को कौन सी CSS प्रॉपर्टी नियंत्रित करती है?",
-                options: ["flex-wrap", "wrap", "flex-flow", "flex-direction"],
-                correct: 0
-            },
-            {
-                q_en: "What is the HTML5 element for playing video files?",
-                q_hi: "वीडियो फाइलें चलाने के लिए HTML5 एलिमेंट क्या है?",
-                options: ["<media>", "<movie>", "<video>", "<film>"],
-                correct: 2
-            },
-            {
-                q_en: "Which CSS property is used to specify the space between the element's border and content?",
-                q_hi: "एलिमेंट के बॉर्डर और कंटेंट के बीच स्पेस निर्दिष्ट करने के लिए कौन सी CSS प्रॉपर्टी उपयोग की जाती है?",
-                options: ["margin", "padding", "spacing", "border-spacing"],
-                correct: 1
-            }
-        ];// Validate all questions have 4 options
+      {
+        q_en: "Which HTML tag is used to create a drop-down list?",
+        q_hi: "कौन सा HTML टैग ड्रॉप-डाउन सूची बनाने के लिए उपयोग किया जाता है?",
+        options: ["<list>", "<dropdown>", "<select>", "<input type='list'>"],
+        correct: 2
+      },
+      {
+        q_en: "Which attribute is used in HTML to define inline CSS?",
+        q_hi: "HTML में इनलाइन CSS को परिभाषित करने के लिए कौन सा एट्रिब्यूट उपयोग किया जाता है?",
+        options: ["class", "style", "css", "id"],
+        correct: 1
+      },
+      {
+        q_en: "In CSS, what does the 'z-index' property control?",
+        q_hi: "CSS में 'z-index' प्रॉपर्टी किसे नियंत्रित करती है?",
+        options: ["Transparency", "Stack order", "Size", "Position"],
+        correct: 1
+      },
+      {
+        q_en: "Which CSS property controls text size?",
+        q_hi: "कौन सी CSS प्रॉपर्टी टेक्स्ट का आकार नियंत्रित करती है?",
+        options: ["font-style", "font-size", "text-size", "text-style"],
+        correct: 1
+      },
+      {
+        q_en: "Which is a semantic HTML element?",
+        q_hi: "निम्न में से कौन सा एक सेमांटिक HTML एलिमेंट है?",
+        options: ["<div>", "<span>", "<article>", "<br>"],
+        correct: 2
+      },
+      {
+        q_en: "Which CSS unit is relative to the root element's font size?",
+        q_hi: "कौन सी CSS यूनिट रूट एलिमेंट के फॉन्ट साइज के सापेक्ष होती है?",
+        options: ["em", "rem", "%", "px"],
+        correct: 1
+      },
+      {
+        q_en: "Which HTML5 attribute makes a form field mandatory?",
+        q_hi: "कौन सा HTML5 एट्रिब्यूट किसी फॉर्म फील्ड को अनिवार्य बनाता है?",
+        options: ["validate", "required", "must", "checked"],
+        correct: 1
+      },
+      {
+        q_en: "Which CSS property makes text bold?",
+        q_hi: "कौन सी CSS प्रॉपर्टी टेक्स्ट को बोल्ड बनाती है?",
+        options: ["font-weight", "text-style", "font-style", "text-weight"],
+        correct: 0
+      },
+      {
+        q_en: "Largest HTML heading tag?",
+        q_hi: "सबसे बड़ा HTML हेडिंग टैग कौन सा है?",
+        options: ["<h6>", "<heading>", "<h1>", "<head>"],
+        correct: 2
+      },
+      {
+        q_en: "CSS property controlling spacing between border & content?",
+        q_hi: "बॉर्डर और कंटेंट के बीच की स्पेसिंग को नियंत्रित करने वाली CSS प्रॉपर्टी कौन सी है?",
+        options: ["margin", "padding", "border-spacing", "spacing"],
+        correct: 1
+      },
+      {
+        q_en: "Which HTML element is used to embed an image?",
+        q_hi: "कौन सा HTML एलिमेंट इमेज को एम्बेड करने के लिए उपयोग किया जाता है?",
+        options: ["<image>", "<img>", "<picture>", "<graphic>"],
+        correct: 1
+      },
+      {
+        q_en: "Which attribute specifies an alternate text for an image?",
+        q_hi: "कौन सा एट्रिब्यूट किसी इमेज के लिए वैकल्पिक टेक्स्ट निर्दिष्ट करता है?",
+        options: ["src", "alt", "title", "longdesc"],
+        correct: 1
+      },
+      {
+        q_en: "Which HTML tag is used to define a table row?",
+        q_hi: "कौन सा HTML टैग एक टेबल रो को परिभाषित करता है?",
+        options: ["<td>", "<th>", "<tr>", "<row>"],
+        correct: 2
+      },
+      {
+        q_en: "Which tag is used to create a hyperlink in HTML?",
+        q_hi: "HTML में हाइपरलिंक बनाने के लिए कौन सा टैग उपयोग किया जाता है?",
+        options: ["<a>", "<link>", "<href>", "<url>"],
+        correct: 0
+      },
+      {
+        q_en: "In CSS, which property is used for background color?",
+        q_hi: "CSS में बैकग्राउंड रंग के लिए कौन सी प्रॉपर्टी उपयोग की जाती है?",
+        options: ["color", "background-color", "bgcolor", "background-style"],
+        correct: 1
+      },
+      {
+        q_en: "Which CSS property changes the text color?",
+        q_hi: "कौन सी CSS प्रॉपर्टी टेक्स्ट का रंग बदलती है?",
+        options: ["font-color", "text-color", "color", "font-style"],
+        correct: 2
+      },
+      {
+        q_en: "Which attribute in <a> defines the URL?",
+        q_hi: "<a> टैग में कौन सा एट्रिब्यूट URL को परिभाषित करता है?",
+        options: ["href", "src", "link", "url"],
+        correct: 0
+      },
+      {
+        q_en: "Which HTML element is used for unordered lists?",
+        q_hi: "कौन सा HTML एलिमेंट अनऑर्डर्ड लिस्ट के लिए उपयोग किया जाता है?",
+        options: ["<ol>", "<ul>", "<list>", "<li>"],
+        correct: 1
+      },
+      {
+        q_en: "Which HTML tag is used for the largest container of metadata?",
+        q_hi: "मेटाडेटा के सबसे बड़े कंटेनर के लिए कौन सा HTML टैग उपयोग किया जाता है?",
+        options: ["<html>", "<head>", "<body>", "<meta>"],
+        correct: 1
+      },
+      {
+        q_en: "Which CSS property makes corners rounded?",
+        q_hi: "कौन सी CSS प्रॉपर्टी कोनों को गोल बनाती है?",
+        options: ["corner-radius", "border-round", "border-radius", "radius"],
+        correct: 2
+      },
+      {
+        q_en: "Which HTML tag is used for an ordered list?",
+        q_hi: "कौन सा HTML टैग ऑर्डर्ड लिस्ट के लिए उपयोग किया जाता है?",
+        options: ["<ol>", "<ul>", "<li>", "<list>"],
+        correct: 0
+      },
+      {
+        q_en: "Which CSS property sets the space outside an element?",
+        q_hi: "कौन सी CSS प्रॉपर्टी किसी एलिमेंट के बाहर की जगह सेट करती है?",
+        options: ["margin", "padding", "border", "spacing"],
+        correct: 0
+      },
+      {
+        q_en: "Which HTML tag is used for inserting a line break?",
+        q_hi: "लाइन ब्रेक डालने के लिए कौन सा HTML टैग उपयोग किया जाता है?",
+        options: ["<br>", "<hr>", "<break>", "<line>"],
+        correct: 0
+      },
+      {
+        q_en: "Which CSS property sets the font of text?",
+        q_hi: "कौन सी CSS प्रॉपर्टी टेक्स्ट का फॉन्ट सेट करती है?",
+        options: ["font-family", "font-style", "text-font", "typeface"],
+        correct: 0
+      },
+      {
+        q_en: "Which HTML tag is used for adding a checkbox?",
+        q_hi: "चेकबॉक्स जोड़ने के लिए कौन सा HTML टैग उपयोग किया जाता है?",
+        options: ["<input type='checkbox'>", "<checkbox>", "<check>", "<box>"],
+        correct: 0
+      },
+      {
+        q_en: "Which CSS property controls line spacing?",
+        q_hi: "कौन सी CSS प्रॉपर्टी लाइन स्पेसिंग नियंत्रित करती है?",
+        options: ["letter-spacing", "line-height", "word-spacing", "spacing"],
+        correct: 1
+      },
+      {
+        q_en: "Which HTML attribute specifies the source of an image?",
+        q_hi: "कौन सा HTML एट्रिब्यूट इमेज का सोर्स बताता है?",
+        options: ["src", "alt", "title", "link"],
+        correct: 0
+      },
+      {
+        q_en: "Which CSS property sets text alignment?",
+        q_hi: "कौन सी CSS प्रॉपर्टी टेक्स्ट अलाइनमेंट सेट करती है?",
+        options: ["align", "text-align", "font-align", "paragraph-align"],
+        correct: 1
+      },
+      {
+        q_en: "Which HTML element is used for a dropdown option?",
+        q_hi: "ड्रॉपडाउन विकल्प के लिए कौन सा HTML एलिमेंट उपयोग किया जाता है?",
+        options: ["<input>", "<option>", "<select>", "<choice>"],
+        correct: 1
+      },
+      {
+        q_en: "Which CSS property sets shadow for text?",
+        q_hi: "कौन सी CSS प्रॉपर्टी टेक्स्ट के लिए शैडो सेट करती है?",
+        options: ["box-shadow", "text-shadow", "shadow", "font-shadow"],
+        correct: 1
+      },
+      {
+        q_en: "Which HTML element is used to define a footer?",
+        q_hi: "फूटर को परिभाषित करने के लिए कौन सा HTML एलिमेंट उपयोग किया जाता है?",
+        options: ["<bottom>", "<footer>", "<foot>", "<end>"],
+        correct: 1
+      },
+      {
+        q_en: "Which CSS property makes text italic?",
+        q_hi: "कौन सी CSS प्रॉपर्टी टेक्स्ट को इटैलिक बनाती है?",
+        options: ["font-weight", "text-style", "font-style", "text-italic"],
+        correct: 2
+      },
+      {
+        q_en: "Which HTML element represents navigation links?",
+        q_hi: "नेविगेशन लिंक्स को कौन सा HTML एलिमेंट दर्शाता है?",
+        options: ["<nav>", "<menu>", "<links>", "<navigate>"],
+        correct: 0
+      },
+      {
+        q_en: "Which CSS property hides an element?",
+        q_hi: "कौन सी CSS प्रॉपर्टी किसी एलिमेंट को छुपाती है?",
+        options: ["display: none", "visibility: hidden", "both", "opacity: 0"],
+        correct: 2
+      },
+      {
+        q_en: "Which HTML element defines the document title?",
+        q_hi: "डॉक्यूमेंट का टाइटल कौन सा HTML एलिमेंट परिभाषित करता है?",
+        options: ["<meta>", "<title>", "<head>", "<header>"],
+        correct: 1
+      },
+      {
+        q_en: "Which CSS property is used for gradient background?",
+        q_hi: "ग्रेडिएंट बैकग्राउंड के लिए कौन सी CSS प्रॉपर्टी उपयोग की जाती है?",
+        options: ["gradient", "background-gradient", "background-image", "linear-gradient"],
+        correct: 2
+      },
+      {
+        q_en: "Which HTML element is used for emphasized text?",
+        q_hi: "एम्फ़ेसाइज़्ड टेक्स्ट के लिए कौन सा HTML एलिमेंट उपयोग किया जाता है?",
+        options: ["<i>", "<em>", "<strong>", "<b>"],
+        correct: 1
+      },
+      {
+        q_en: "Which CSS property is used to float an element?",
+        q_hi: "किस CSS प्रॉपर्टी का उपयोग किसी एलिमेंट को फ्लोट करने के लिए किया जाता है?",
+        options: ["float", "position", "align", "display"],
+        correct: 0
+      },
+      {
+        q_en: "Which HTML attribute opens a link in a new tab?",
+        q_hi: "कौन सा HTML एट्रिब्यूट लिंक को नई टैब में खोलता है?",
+        options: ["new", "open", "target='_blank'", "tab"],
+        correct: 2
+      },
+      {
+        q_en: "Which CSS property controls the transparency of an element?",
+        q_hi: "कौन सी CSS प्रॉपर्टी किसी एलिमेंट की पारदर्शिता को नियंत्रित करती है?",
+        options: ["filter", "opacity", "visibility", "alpha"],
+        correct: 1
+      },
+      {
+        q_en: "Which HTML element defines a table header?",
+        q_hi: "टेबल हेडर को कौन सा HTML एलिमेंट परिभाषित करता है?",
+        options: ["<thead>", "<th>", "<tr>", "<header>"],
+        correct: 1
+      },
+      {
+        q_en: "Which CSS property is used to make an element's position fixed?",
+        q_hi: "किस CSS प्रॉपर्टी से एलिमेंट की पोजिशन फिक्स की जाती है?",
+        options: ["float", "display", "position: fixed", "sticky"],
+        correct: 2
+      },
+      {
+        q_en: "Which HTML element is used to add a video?",
+        q_hi: "वीडियो जोड़ने के लिए कौन सा HTML एलिमेंट उपयोग किया जाता है?",
+        options: ["<media>", "<movie>", "<video>", "<source>"],
+        correct: 2
+      },
+      {
+        q_en: "Which CSS property sets maximum width of an element?",
+        q_hi: "कौन सी CSS प्रॉपर्टी किसी एलिमेंट की अधिकतम चौड़ाई सेट करती है?",
+        options: ["max-width", "width", "min-width", "limit-width"],
+        correct: 0
+      },
+      {
+        q_en: "Which HTML element is used for main content?",
+        q_hi: "मुख्य सामग्री के लिए कौन सा HTML एलिमेंट उपयोग किया जाता है?",
+        options: ["<content>", "<main>", "<section>", "<body>"],
+        correct: 1
+      },
+      {
+        q_en: "Which CSS property sets the cursor style?",
+        q_hi: "कौन सी CSS प्रॉपर्टी कर्सर स्टाइल सेट करती है?",
+        options: ["cursor", "pointer", "mouse", "hover"],
+        correct: 0
+      },
+      {
+        q_en: "Which HTML element is used for inline style?",
+        q_hi: "इनलाइन स्टाइल के लिए कौन सा HTML एलिमेंट उपयोग किया जाता है?",
+        options: ["<style>", "<css>", "style attribute", "<script>"],
+        correct: 2
+      },
+      {
+        q_en: "Which CSS property is used to display an element as flexbox?",
+        q_hi: "किस CSS प्रॉपर्टी का उपयोग किसी एलिमेंट को फ्लेक्सबॉक्स बनाने के लिए किया जाता है?",
+        options: ["display: flex", "flex: display", "box: flex", "flexbox"],
+        correct: 0
+      },
+      {
+        q_en: "Which HTML element is used to display a progress bar?",
+        q_hi: "प्रोग्रेस बार दिखाने के लिए कौन सा HTML एलिमेंट उपयोग किया जाता है?",
+        options: ["<progress>", "<meter>", "<bar>", "<status>"],
+        correct: 0
+      },
+      {
+        q_en: "Which CSS property is used to control overflow of content?",
+        q_hi: "किस CSS प्रॉपर्टी का उपयोग कंटेंट के ओवरफ्लो को नियंत्रित करने के लिए किया जाता है?",
+        options: ["overflow", "clip", "scroll", "display"],
+        correct: 0
+      }
+    ];
+
+        // Validate all questions have 4 options
         function validateQuestions() {
             console.log(`🔍 Validating ${questions.length} questions...`);
             questions.forEach((q, index) => {
@@ -922,7 +837,7 @@
                 }
             });
             console.log(`✅ Question validation complete. Total questions: ${questions.length}`);
-
+            
             // Test question 24 specifically
             if (questions[23]) {
                 console.log('🎯 Question 24 details:', questions[23]);
@@ -978,19 +893,19 @@
             try {
                 // Save individual session result
                 localStorage.setItem(`quizSession_${sessionData.sessionId}`, JSON.stringify(sessionData));
-
+                
                 // Save to all results array
                 const allResults = JSON.parse(localStorage.getItem('allQuizResults') || '[]');
                 allResults.push(sessionData);
                 localStorage.setItem('allQuizResults', JSON.stringify(allResults));
-
+                
                 // Save to user's personal results
                 if (currentUser) {
                     const userSessions = JSON.parse(localStorage.getItem(`userSessions_${currentUser.id}`) || '[]');
                     userSessions.push(sessionData);
                     localStorage.setItem(`userSessions_${currentUser.id}`, JSON.stringify(userSessions));
                 }
-
+                
                 console.log('✅ Quiz session saved:', sessionData);
             } catch (error) {
                 if (!window.memoryStorage) {
@@ -1049,7 +964,7 @@
         // Display users with session info
         function displayUsers() {
             const userListDisplay = document.getElementById('userListDisplay');
-
+            
             if (userList.length === 0) {
                 userListDisplay.innerHTML = '<p>No users registered yet.</p>';
                 return;
@@ -1095,7 +1010,7 @@
 
             const modal = document.getElementById('userSelectionModal');
             const selectionList = document.getElementById('userSelectionList');
-
+            
             selectionList.innerHTML = userList.map(user => `
                 <div class="user-item" style="cursor: pointer; margin: 10px 0;" onclick="startQuizForUser('${user.id}')">
                     <div class="user-info">
@@ -1105,7 +1020,7 @@
                     </div>
                 </div>
             `).join('');
-
+            
             modal.style.display = 'block';
         }
 
@@ -1121,22 +1036,22 @@
             }
 
             closeUserSelection();
-
+            
             // Update UI to show current user
             document.getElementById('currentUserDisplay').textContent = `Current User: ${currentUser.name} (${currentUser.id})`;
-
+            
             document.getElementById('userSection').style.display = 'none';
             document.getElementById('quizContent').classList.add('active');
-
+            
             // Initialize quiz session
             currentQuestionIndex = 0;
             userAnswers = new Array(50).fill(null);
             quizStartTime = new Date();
-            timeRemaining = 2400; // 40 minutes in seconds
-
+            timeRemaining = 1800;
+            
             startTimer();
             loadQuestion();
-
+            
             console.log(`🎯 Quiz session started for user: ${currentUser.name} (${currentUser.id})`);
         }
 
@@ -1150,7 +1065,7 @@
             timerInterval = setInterval(() => {
                 timeRemaining--;
                 updateTimerDisplay();
-
+                
                 if (timeRemaining <= 0) {
                     clearInterval(timerInterval);
                     submitQuiz();
@@ -1161,18 +1076,18 @@
         function updateTimerDisplay() {
             const minutes = Math.floor(timeRemaining / 60);
             const seconds = timeRemaining % 60;
-            document.getElementById('timer').textContent =
+            document.getElementById('timer').textContent = 
                 `Time: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
         }
 
         // Question functions
         function loadQuestion() {
             const question = questions[currentQuestionIndex];
-
+            
             document.getElementById('questionNumber').textContent = `Question ${currentQuestionIndex + 1} of 50`;
             document.getElementById('progressBar').style.width = `${((currentQuestionIndex + 1) / 50) * 100}%`;
             document.getElementById('questionText').innerHTML = `${question.q_en} <br> ${question.q_hi}`;
-
+            
             const optionsContainer = document.getElementById('optionsContainer');
             optionsContainer.innerHTML = ""; // clear old options
 
@@ -1194,7 +1109,7 @@
                 optionsContainer.appendChild(optionDiv);
             });
 
-
+            
             document.getElementById('prevBtn').style.display = currentQuestionIndex === 0 ? 'none' : 'block';
             if (currentQuestionIndex === 49) {
                 document.getElementById('nextBtn').classList.add('hidden');
@@ -1203,14 +1118,14 @@
                 document.getElementById('nextBtn').classList.remove('hidden');
                 document.getElementById('submitBtn').classList.add('hidden');
             }
-
+            
             // Debug: Log current question to console
             console.log(`Question ${currentQuestionIndex + 1}:`, question);
         }
 
         function selectOption(optionIndex) {
             userAnswers[currentQuestionIndex] = optionIndex;
-
+            
             const options = document.querySelectorAll('.option');
             options.forEach(option => option.classList.remove('selected'));
             options[optionIndex].classList.add('selected');
@@ -1238,18 +1153,18 @@
             }
 
             clearInterval(timerInterval);
-
+            
             let correctCount = 0;
             for (let i = 0; i < questions.length; i++) {
                 if (userAnswers[i] === questions[i].correct) {
                     correctCount++;
                 }
             }
-
+            
             const score = Math.round((correctCount / questions.length) * 100);
             const passed = score >= PASSING_SCORE;
             const timeTaken = Math.floor((new Date() - quizStartTime) / 1000);
-
+            
             const result = {
                 score: score,
                 correctAnswers: correctCount,
@@ -1259,15 +1174,15 @@
                 completedAt: new Date().toISOString(),
                 answers: userAnswers.slice()
             };
-
+            
             // Update user's quiz results
             currentUser.quizResults.push(result);
             saveUsers();
-
+            
             // Save session result
             saveQuizResult(result);
             showResults(result);
-
+            
             console.log(`📊 Quiz completed by ${currentUser.name}: ${score}% (${passed ? 'PASSED' : 'FAILED'})`);
         }
 
@@ -1275,13 +1190,13 @@
         function showResults(result) {
             document.getElementById('quizContent').classList.remove('active');
             document.getElementById('resultsSection').classList.add('active');
-
+            
             document.getElementById('scoreDisplay').textContent = result.score + '%';
             document.getElementById('correctAnswers').textContent = result.correctAnswers;
             document.getElementById('wrongAnswers').textContent = result.wrongAnswers;
             document.getElementById('finalScore').textContent = result.score + '%';
             document.getElementById('timeTaken').textContent = result.timeTaken;
-
+            
             const passingStatus = document.getElementById('passingStatus');
             if (result.passed) {
                 passingStatus.textContent = '🎉 Congratulations! You Passed!';
@@ -1302,7 +1217,7 @@
             if (confirm('Are you sure you want to restart the quiz?')) {
                 document.getElementById('resultsSection').classList.remove('active');
                 document.getElementById('userSection').style.display = 'block';
-
+                
                 // Reset session data
                 currentUser = null;
                 currentQuestionIndex = 0;
@@ -1312,7 +1227,7 @@
                     clearInterval(timerInterval);
                 }
                 timeRemaining = 1800;
-
+                
                 // Reset display
                 document.getElementById('currentUserDisplay').textContent = 'Current User: Not Selected';
             }
@@ -1336,7 +1251,7 @@
 
             const allResultsSection = document.getElementById('allResultsSection');
             const allResultsDisplay = document.getElementById('allResultsDisplay');
-
+            
             if (userSessions.length === 0) {
                 allResultsDisplay.innerHTML = `
                     <h4>${user.name}'s Quiz Sessions:</h4>
@@ -1363,27 +1278,27 @@
                 });
                 allResultsDisplay.innerHTML = resultsHTML;
             }
-
+            
             allResultsSection.style.display = 'block';
         }
 
         function viewAllResults() {
             const allResultsSection = document.getElementById('allResultsSection');
             const allResultsDisplay = document.getElementById('allResultsDisplay');
-
+            
             let allResults = [];
             try {
                 allResults = JSON.parse(localStorage.getItem('allQuizResults') || '[]');
             } catch (error) {
                 allResults = window.memoryStorage?.allQuizResults || [];
             }
-
+            
             if (allResults.length === 0) {
                 allResultsDisplay.innerHTML = '<p>No quiz results available.</p>';
                 allResultsSection.style.display = 'block';
                 return;
             }
-
+            
             let resultsHTML = '<h4>All Quiz Results from Storage:</h4>';
             allResults.forEach((result, index) => {
                 resultsHTML += `
@@ -1401,7 +1316,7 @@
                     </div>
                 `;
             });
-
+            
             allResultsDisplay.innerHTML = resultsHTML;
             allResultsSection.style.display = 'block';
         }
@@ -1412,7 +1327,7 @@
             try {
                 console.log('All Users:', JSON.parse(localStorage.getItem('quizUsers') || '[]'));
                 console.log('All Quiz Results:', JSON.parse(localStorage.getItem('allQuizResults') || '[]'));
-
+                
                 // Show individual user sessions
                 userList.forEach(user => {
                     const userSessions = JSON.parse(localStorage.getItem(`userSessions_${user.id}`) || '[]');
@@ -1435,31 +1350,31 @@
 
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF();
-
+            
             // Set up fonts and styling
             doc.setFont("helvetica");
-
+            
             // PDF Title
             doc.setFontSize(20);
             doc.setFont("helvetica", "bold");
             doc.text("Quiz Assessment Report", 105, 20, { align: "center" });
-
+            
             doc.setFontSize(12);
             doc.setFont("helvetica", "normal");
             doc.text("50 Question HTML/CSS Knowledge Assessment", 105, 30, { align: "center" });
-
+            
             // Add a line separator
             doc.setLineWidth(0.5);
             doc.line(20, 35, 190, 35);
-
+            
             let yPosition = 45;
-
+            
             // Student Details Section
             doc.setFontSize(14);
             doc.setFont("helvetica", "bold");
             doc.text("Student Information", 20, yPosition);
             yPosition += 10;
-
+            
             doc.setFontSize(11);
             doc.setFont("helvetica", "normal");
             doc.text(`Name: ${currentUser.name}`, 20, yPosition);
@@ -1472,20 +1387,20 @@
             yPosition += 7;
             doc.text(`Quiz Time: ${document.getElementById('timeTaken').textContent}`, 20, yPosition);
             yPosition += 15;
-
+            
             // Quiz Results Summary
             doc.setFontSize(14);
             doc.setFont("helvetica", "bold");
             doc.text("Quiz Results Summary", 20, yPosition);
             yPosition += 10;
-
+            
             doc.setFontSize(11);
             doc.setFont("helvetica", "normal");
             const finalScore = document.getElementById('finalScore').textContent;
             const correctAnswers = document.getElementById('correctAnswers').textContent;
             const wrongAnswers = document.getElementById('wrongAnswers').textContent;
             const passingStatus = document.getElementById('passingStatus').textContent;
-
+            
             doc.text(`Final Score: ${finalScore}`, 20, yPosition);
             yPosition += 7;
             doc.text(`Correct Answers: ${correctAnswers}/50`, 20, yPosition);
@@ -1494,55 +1409,55 @@
             yPosition += 7;
             doc.text(`Status: ${passingStatus}`, 20, yPosition);
             yPosition += 15;
-
+            
             // Add a line separator
             doc.line(20, yPosition, 190, yPosition);
             yPosition += 10;
-
+            
             // Question Responses Section
             doc.setFontSize(14);
             doc.setFont("helvetica", "bold");
             doc.text("Detailed Question Responses", 20, yPosition);
             yPosition += 10;
-
+            
             // Generate question responses
             let questionNumber = 1;
-
+            
             for (let i = 0; i < questions.length; i++) {
                 // Check if we need a new page
                 if (yPosition > 240) {
                     doc.addPage();
                     yPosition = 20;
                 }
-
+                
                 const question = questions[i];
                 const userAnswer = userAnswers[i];
                 const correctAnswer = question.correct;
-
+                
                 // Question number and text (English)
                 doc.setFontSize(11);
                 doc.setFont("helvetica", "bold");
                 const questionText = `Q${questionNumber}. ${question.q_en}`;
-
+                
                 // Split long questions into multiple lines
                 const splitQuestion = doc.splitTextToSize(questionText, 170);
                 doc.text(splitQuestion, 20, yPosition);
                 yPosition += splitQuestion.length * 5;
-
+                
                 // Hindi translation
                 doc.setFontSize(10);
                 doc.setFont("helvetica", "normal");
                 doc.setTextColor(100, 100, 100); // Gray color for Hindi text
                 const hindiText = `   ${question.q_hi}`;
-
+                
                 // Split long Hindi text into multiple lines
                 const splitHindi = doc.splitTextToSize(hindiText, 170);
                 doc.text(splitHindi, 20, yPosition);
                 yPosition += splitHindi.length * 4.5;
-
+                
                 // Reset text color to black
                 doc.setTextColor(0, 0, 0);
-
+                
                 // Options with proper formatting
                 question.options.forEach((option, index) => {
                     const letter = String.fromCharCode(65 + index);
@@ -1550,7 +1465,7 @@
                     let isCorrect = index === correctAnswer;
                     let isSelected = index === userAnswer;
                     let isWrong = userAnswer !== null && index === userAnswer && userAnswer !== correctAnswer;
-
+                    
                     // Set colors based on answer status
                     if (isCorrect && isSelected) {
                         // Both correct and selected - green
@@ -1568,22 +1483,22 @@
                         // Regular option - black
                         doc.setTextColor(0, 0, 0);
                     }
-
+                    
                     doc.setFontSize(10);
                     doc.setFont("helvetica", "normal");
-
+                    
                     // Split long options into multiple lines
                     const splitOption = doc.splitTextToSize(`   ${optionText}`, 170);
                     doc.text(splitOption, 25, yPosition);
                     yPosition += splitOption.length * 5;
                 });
-
+                
                 // Reset text color to black
                 doc.setTextColor(0, 0, 0);
                 yPosition += 8;
                 questionNumber++;
             }
-
+            
             // Add footer with page numbers
             const totalPages = doc.internal.getNumberOfPages();
             for (let i = 1; i <= totalPages; i++) {
@@ -1593,66 +1508,66 @@
                 doc.text(`Page ${i} of ${totalPages}`, 20, 290);
                 doc.text(`Generated on: ${new Date().toLocaleString()}`, 120, 290);
             }
-
+            
             // Download the PDF
             const fileName = `Quiz_Report_${currentUser.name.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`;
             doc.save(fileName);
-
+            
             console.log('📄 PDF report generated and downloaded successfully');
         }
 
         // Disable right-click and common shortcuts
         function disableRightClick() {
             // Disable right-click context menu
-            document.addEventListener('contextmenu', function (e) {
+            document.addEventListener('contextmenu', function(e) {
                 e.preventDefault();
                 return false;
             });
 
             // Disable F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+S
-            document.addEventListener('keydown', function (e) {
+            document.addEventListener('keydown', function(e) {
                 // F12 key
                 if (e.keyCode === 123) {
                     e.preventDefault();
                     return false;
                 }
-
+                
                 // Ctrl+Shift+I (Developer Tools)
                 if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
                     e.preventDefault();
                     return false;
                 }
-
+                
                 // Ctrl+Shift+J (Console)
                 if (e.ctrlKey && e.shiftKey && e.keyCode === 74) {
                     e.preventDefault();
                     return false;
                 }
-
+                
                 // Ctrl+U (View Source)
                 if (e.ctrlKey && e.keyCode === 85) {
                     e.preventDefault();
                     return false;
                 }
-
+                
                 // Ctrl+S (Save Page)
                 if (e.ctrlKey && e.keyCode === 83) {
                     e.preventDefault();
                     return false;
                 }
-
+                
                 // Ctrl+A (Select All)
                 if (e.ctrlKey && e.keyCode === 65) {
                     e.preventDefault();
                     return false;
                 }
-
+                
                 // Ctrl+P (Print)
                 if (e.ctrlKey && e.keyCode === 80) {
                     e.preventDefault();
                     return false;
                 }
-
+                
                 // Ctrl+Shift+C (Element Inspector)
                 if (e.ctrlKey && e.shiftKey && e.keyCode === 67) {
                     e.preventDefault();
@@ -1661,35 +1576,35 @@
             });
 
             // Disable text selection
-            document.addEventListener('selectstart', function (e) {
+            document.addEventListener('selectstart', function(e) {
                 e.preventDefault();
                 return false;
             });
 
             // Disable drag and drop
-            document.addEventListener('dragstart', function (e) {
+            document.addEventListener('dragstart', function(e) {
                 e.preventDefault();
                 return false;
             });
 
             // Disable copy, cut, paste
-            document.addEventListener('copy', function (e) {
+            document.addEventListener('copy', function(e) {
                 e.preventDefault();
                 return false;
             });
 
-            document.addEventListener('cut', function (e) {
+            document.addEventListener('cut', function(e) {
                 e.preventDefault();
                 return false;
             });
 
-            document.addEventListener('paste', function (e) {
+            document.addEventListener('paste', function(e) {
                 e.preventDefault();
                 return false;
             });
 
             // Disable print screen (limited effectiveness)
-            document.addEventListener('keyup', function (e) {
+            document.addEventListener('keyup', function(e) {
                 if (e.keyCode === 44) { // Print Screen
                     e.preventDefault();
                     return false;
@@ -1698,12 +1613,12 @@
         }
 
         // Initialize when page loads
-        window.addEventListener('load', function () {
+        window.addEventListener('load', function() {
             // Disable right-click and shortcuts first
             disableRightClick();
-
+            
             init();
-
+            
             setTimeout(() => {
                 showStorageData();
                 console.log('💡 Check browser DevTools Console to see localStorage data');
@@ -1712,5 +1627,4 @@
         });
     </script>
 </body>
-
 </html>
